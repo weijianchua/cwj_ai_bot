@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: cwj-ai-assistant-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.2-mini
+      - key: MAX_MESSAGE_LENGTH
+        value: "4000"
